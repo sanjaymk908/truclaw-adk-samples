@@ -1,0 +1,30 @@
+{
+  "agentId": "software_assistant",
+  "version": "1.0.0",
+  "safeTools": [
+    "get_current_date",
+    "search_agent",
+    "google_search",
+    "StackExchangeTool",
+    "search-tickets",
+    "get-ticket-by-id",
+    "get-tickets-by-assignee",
+    "get-tickets-by-status",
+    "get-tickets-by-priority",
+    "get-tickets-by-date-range",
+    "search_repositories",
+    "search_issues",
+    "list_issues",
+    "get_issue",
+    "list_pull_requests",
+    "get_pull_request"
+  ],
+  "alwaysDangerousTools": [
+    "create-new-ticket",
+    "update-ticket-priority",
+    "update-ticket-status"
+  ],
+  "unclassified": [],
+  "toolThresholds": {},
+  "businessRules": "Software bug triage and management agent. Read operations (searching, listing, viewing tickets and GitHub issues) are always safe. Write operations always require human approval: creating a new ticket (create-new-ticket) inserts a record into the PostgreSQL database; updating ticket priority (update-ticket-priority) or status (update-ticket-status) modifies existing records. GitHub MCP tools in this agent are read-only and always safe."
+}

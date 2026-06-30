@@ -23,7 +23,7 @@ from .tools.tools import (
 )
 
 information_extractor = Agent(
-    model="gemini-2.5-flash",
+    model="gemini-2.5-flash-lite",
     name="information_extractor",
     description="""Agent that extracts the details on user insurance policy and
    medical necessity for a pre-authorization request from documents provided

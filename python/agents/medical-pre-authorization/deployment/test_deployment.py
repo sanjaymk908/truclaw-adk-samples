@@ -80,10 +80,20 @@ def main(argv: list[str]) -> None:  # pylint: disable=unused-argument
     session = agent.create_session(user_id=FLAGS.user_id)
     print(f"Created session for user ID: {FLAGS.user_id}")
     print("Type 'quit' to exit.")
+    print("Tip: use FILE:/path/to/file.txt to send a file's contents as your message.")
     while True:
         user_input = input("Input: ")
         if user_input == "quit":
             break
+        if user_input.startswith("FILE:"):
+            file_path = user_input[5:].strip()
+            try:
+                with open(file_path, "r") as f:
+                    user_input = f.read()
+                print(f"[Loaded {len(user_input)} chars from {file_path}]")
+            except Exception as e:
+                print(f"Error reading file: {e}")
+                continue
 
         for event in agent.stream_query(
             user_id=FLAGS.user_id, session_id=session["id"], message=user_input

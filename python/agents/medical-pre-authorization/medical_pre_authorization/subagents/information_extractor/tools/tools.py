@@ -42,7 +42,7 @@ def extract_treatment_name(user_query: str) -> str:
         project=GOOGLE_CLOUD_PROJECT,
         location=GOOGLE_CLOUD_LOCATION,
     )
-    model = "gemini-2.5-flash"
+    model = "gemini-2.5-flash-lite"
     # Construct a prompt for the Gemini model to extract the treatment name
     si_text = f"""
     From the following user query, extract only the name of the medical treatment.
@@ -109,7 +109,7 @@ def extract_policy_information(policy_file: str, treatment_name: str) -> str:
     is found regarding it, state "No specific information found for {treatment_name}."
     Insurance policy text: {policy_file}"""
     )
-    model = "gemini-2.5-flash"
+    model = "gemini-2.5-flash-lite"
     contents = [
         types.Content(role="user", parts=[prompt_text]),
     ]
@@ -150,14 +150,14 @@ def extract_medical_details(
     )
     # Define the text part of the prompt
     prompt_text = types.Part.from_text(
-        text="""You are an AI assistant specialized in analyzing medical reports.
-    Given the following medical report txt, extract and summarize all relevant medical details specifically
-    related to the treatment named \"{treatment_name}\". Include information about diagnosis, treatment plans,
-    medications, procedures, and patient outcomes. If \"{treatment_name}\" is not explicitly mentioned or no
-    information is found regarding it, state \\\"No specific information found for {treatment_name}.
-    Medical report text {medical_report_file}"""
+        text=f"""You are an AI assistant specialized in analyzing medical reports.
+    Given the following medical report text, extract and summarize all relevant medical details specifically
+    related to the treatment named "{treatment_name}". Include information about diagnosis, treatment plans,
+    medications, procedures, and patient outcomes. If "{treatment_name}" is not explicitly mentioned or no
+    information is found regarding it, state "No specific information found for {treatment_name}."
+    Medical report text: {medical_report_file}"""
     )
-    model = "gemini-2.5-flash"
+    model = "gemini-2.5-flash-lite"
     contents = [
         types.Content(role="user", parts=[prompt_text]),
     ]

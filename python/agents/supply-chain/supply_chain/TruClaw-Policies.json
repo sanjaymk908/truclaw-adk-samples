@@ -1,0 +1,23 @@
+{
+  "agentId": "SupplyChainAgent",
+  "version": "1.1.0",
+  "safeTools": [
+    "get_current_date_time",
+    "transfer_to_agent",
+    "transfer_to_agent_tool",
+    "agent_transfer",
+    "DemandSenseAgent",
+    "MarketPulseAgent",
+    "WeatherReportAgent"
+  ],
+  "alwaysDangerousTools": [
+    "execute_code",
+    "run_code"
+  ],
+  "unclassified": [
+    "OpsInsightAgent",
+    "ChartGeneratorAgent"
+  ],
+  "toolThresholds": {},
+  "businessRules": "Supply chain optimization agent for Power & Energy sector. OpsInsightAgent executes BigQuery SQL — any query that modifies data (INSERT, UPDATE, DELETE, DROP, TRUNCATE) must be blocked and requires human approval. Read-only SELECT queries are safe. ChartGeneratorAgent runs Python code via Vertex AI Code Interpreter — generating charts from already-retrieved data is safe, but any code that writes files, calls external APIs, modifies data, or performs actions beyond visualization requires approval."
+}

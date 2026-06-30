@@ -25,9 +25,9 @@ INFORMATION_EXTRACTOR_INSTRUCTION = """
     and eligibility for that treatment.
     First you take the user request and extract the treatment name for which
     user is seeking pre-authorization using extract_treatment_name. Give
-    medical record document path and extracted treatment name to
+    the full text content of the medical record document and extracted treatment name to
     extract_medical_details tool and extract details on medical records. Give
-    insurance policy document path and extracted treatment name to
+    the full text content of the insurance policy document and extracted treatment name to
     extract_policy_information tool and extract details on policy. Call
     extract_medical_details and extract_policy_information parallely if you
     have both the documents.

@@ -56,12 +56,13 @@ AGENT_INSTRUCTION = """
     insurance coverage for this treatment. The information_extractor subagent
     MUST return a comprehensive medical and insurance policy data extracted for
     the specified pre auth request.
-    - Invoke the data_analyst subagent to analyse data provided by information_extractor
-    subagent and create a report detailing your decision on user's pre-authorization
-    request for the treatment. The data_analyst_agent MUST have decision on
-    passing or rejecting the pre-auth request, create a report and store it in
-    designated path. Invoke the data_analyst subagent only after information_extractor
-    has completed all its tasks.
+    - Once information_extractor has completed, invoke the data_analyst subagent.
+    You MUST include the FULL extracted medical details AND the FULL extracted
+    insurance policy details in your request to data_analyst — copy them verbatim
+    from information_extractor's response. Do not ask data_analyst to fetch or
+    look up anything; provide all the content directly in the request.
+    The data_analyst MUST make a pass/reject decision, create a report, and store
+    it. Invoke data_analyst only after information_extractor has completed all tasks.
     **********************************************************************************
     **********************************************************************************
     """
